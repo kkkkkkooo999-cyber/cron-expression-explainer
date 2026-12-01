@@ -1,6 +1,10 @@
 // Uo Automation Lab reskin of the cronscope UI (MIT). Engine logic is unchanged.
 // cronscope UI — wires the engine to a dark-mode single-page app.
-import { parseCron, nextRuns, explain, exportFormats, CronError } from './cron-engine.js';
+import { parseCron, nextRuns, exportFormats, CronError } from './cron-engine.js';
+import { getLang, ui, explainLocalized, relTimeLocalized } from './i18n.js';
+
+const lang = getLang();
+const i18n = ui(lang);
 
 const $ = (id) => document.getElementById(id);
 const exprEl = $('expr');
@@ -13,14 +17,7 @@ const tabsEl = $('tabs');
 const copyBtn = $('copy');
 const presetsEl = $('presets');
 
-const PRESETS = [
-  ['Every 5 min', '*/5 * * * *'],
-  ['Hourly', '@hourly'],
-  ['Daily 9am', '0 9 * * *'],
-  ['Weekdays 6pm', '0 18 * * 1-5'],
-  ['Mondays', '0 0 * * MON'],
-  ['1st of month', '0 0 1 * *'],
-];
+const PRESETS = i18n.presets;
 
 const EXPORT_TABS = ['crontab', 'github-actions', 'systemd-timer', 'k8s-cronjob', 'hermes-cron'];
 let activeTab = 'crontab';
@@ -47,7 +44,7 @@ function render() {
     throw e;
   }
   errorEl.hidden = true;
-  explanationEl.textContent = explain(parsed);
+  explanationEl.textContent = explainLocalized(parsed, lang);
 
   // timeline
   const runs = nextRuns(parsed, now(), 8, offset);
@@ -60,7 +57,8 @@ function render() {
     timelineEl.appendChild(li);
   }
   if (!runs.length) {
-    timelineEl.innerHTML = '<li class="none">No runs within the next 8 years — expression may never fire.</li>';
+    timelineEl.innerHTML = '<li class="none"></li>';
+    timelineEl.querySelector('.none').textContent = i18n.never;
   }
 
   // export
@@ -75,19 +73,12 @@ function render() {
 function fmt(d, offset) {
   // shift into the display timezone and format as UTC getters
   const s = new Date(d.getTime() + offset * 60000);
-  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const days = i18n.days;
   const p = (n) => String(n).padStart(2, '0');
   return `${days[s.getUTCDay()]} ${s.getUTCFullYear()}-${p(s.getUTCMonth() + 1)}-${p(s.getUTCDate())} ${p(s.getUTCHours())}:${p(s.getUTCMinutes())}`;
 }
 
-function relTime(ms) {
-  const min = Math.round(ms / 60000);
-  if (min < 60) return `in ${min} min`;
-  const h = Math.round(min / 60);
-  if (h < 48) return `in ${h} h`;
-  const dys = Math.round(h / 24);
-  return `in ${dys} d`;
-}
+function relTime(ms) { return relTimeLocalized(ms, lang); }
 
 function buildTabs() {
   for (const t of EXPORT_TABS) {
@@ -117,9 +108,9 @@ function buildPresets() {
 copyBtn.onclick = async () => {
   try {
     await navigator.clipboard.writeText(exportOutEl.textContent);
-    copyBtn.textContent = 'Copied ✓';
-    setTimeout(() => (copyBtn.textContent = 'Copy'), 1200);
-  } catch { copyBtn.textContent = 'Copy failed'; }
+    copyBtn.textContent = i18n.copied;
+    setTimeout(() => (copyBtn.textContent = i18n.copy), 1200);
+  } catch { copyBtn.textContent = i18n.copyFailed; }
 };
 
 exprEl.addEventListener('input', render);
@@ -134,6 +125,7 @@ tzEl.addEventListener('change', render);
   if (q.get('tz')) tzEl.value = q.get('tz');
 })();
 
+copyBtn.textContent = i18n.copy;
 buildTabs();
 buildPresets();
 render();

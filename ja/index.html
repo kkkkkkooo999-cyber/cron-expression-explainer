@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cron式の解説 — 次回の実行と書き出し | Uo</title>
+<meta name="description" content="5フィールドのCron式を平易な日本語で解説し、次の実行時刻を表示し、crontab、GitHub Actions、systemd、Kubernetes向けに書き出します。処理はブラウザ内で完結します。" />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/ja/" />
+<link rel="alternate" hreflang="en" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/" />
+<link rel="alternate" hreflang="ja" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/ja/" />
+<link rel="alternate" hreflang="de" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/de/" />
+<link rel="alternate" hreflang="x-default" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/" />
+<meta property="og:title" content="Cron式の解説 — 次回の実行と書き出し | Uo Automation Lab" />
+<meta property="og:description" content="Cron式を貼り付けると、日本語での意味、タイムゾーンごとの次回実行、crontab / GitHub Actions / systemd / Kubernetes への書き出しがわかります。すべてはブラウザ内で処理されます。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/ja/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Cron式の解説 | Uo Automation Lab" />
+<meta name="twitter:description" content="ブラウザだけで使えるCron式の解説：日本語の説明、次回の実行時刻、各種スケジューラへの書き出し。" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cron Expression Explainer","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Uo Automation Lab","url":"https://payhip.com/UoAutomationLab"},"description":"Free client-side cron expression explainer with next-run times and exports to crontab, GitHub Actions, systemd timers, and Kubernetes CronJobs."}
+</script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⏱</span>
+    <div class="brand-text">
+      <span class="brand-name">Cron式の解説</span>
+      <span class="brand-lab">Uo Automation Lab</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://kkkkkkooo999-cyber.github.io/" class="ghlink">Tools</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/json-blueprint-viewer/" class="ghlink">JSON</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/" class="ghlink" aria-current="page">Cron</a>
+    <a href="https://payhip.com/UoAutomationLab" class="ghlink" rel="noopener">Shop</a>
+    <a href="https://github.com/kkkkkkooo999-cyber/cron-expression-explainer" class="ghlink" rel="noopener">GitHub ↗</a>
+  </nav>
+  <nav class="langs" aria-label="言語">
+    <a class="lang-link" href="../" hreflang="en" lang="en">EN</a>
+    <a class="lang-link" href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+    <a class="lang-link" href="../de/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Cron式の<span class="accent">解説</span></h1>
+    <p class="sub">5フィールドのCron式を貼り付けると、平易な日本語での意味、次の実行時刻、crontab、GitHub Actions、systemd、Kubernetes への書き出し方がわかります。処理はこのブラウザ内で完結します。</p>
+  </section>
+
+  <section class="builder card">
+    <label class="expr-label" for="expr">Cron式</label>
+    <div class="expr-row">
+      <input id="expr" class="expr-input" spellcheck="false" autocomplete="off"
+             value="*/5 * * * *" aria-label="Cron式" />
+      <select id="tz" class="tz-select" aria-label="タイムゾーンの時差">
+        <option value="0">UTC</option>
+        <option value="480">UTC+8</option>
+        <option value="600">UTC+10</option>
+        <option value="660">UTC+11</option>
+        <option value="540">UTC+9</option>
+        <option value="420">UTC+7</option>
+        <option value="60">UTC+1</option>
+        <option value="120">UTC+2</option>
+        <option value="330">UTC+5:30</option>
+        <option value="-300">UTC-5</option>
+        <option value="-240">UTC-4</option>
+        <option value="-480">UTC-8</option>
+      </select>
+    </div>
+    <p id="explanation" class="explanation">—</p>
+    <p id="error" class="error" hidden></p>
+    <div class="presets" id="presets" aria-label="presets"></div>
+    <p class="privacy">このページ上で解析します。式はどこにも送信されません。</p>
+  </section>
+
+  <aside class="cta card" aria-label="Get the AI skill pack">
+    <h2 class="cta-head">AIスキルパックを入手</h2>
+    <p class="cta-body">まず無料の Make.com スキル見本からどうぞ。役に立つようであれば、AIエージェント向けのフルパックもあります。</p>
+    <p class="cta-actions">
+      <a class="btn btn-primary" href="https://payhip.com/b/BKid0" rel="noopener">無料の Make.com 見本</a>
+      <a class="btn" href="https://payhip.com/b/evDhV" rel="noopener">Make.com フルパック</a>
+    </p>
+    <p class="cta-more">そのほか無料で試せます: <a href="https://payhip.com/b/6bMu7" rel="noopener">Apps Script</a>, <a href="https://payhip.com/b/pcsxw" rel="noopener">Excel VBA + formulas</a>, <a href="https://payhip.com/b/XWC5R" rel="noopener">PowerShell + M365</a>. ショップはこちら: <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab のショップ</a>.</p>
+  </aside>
+
+  <div class="grid">
+    <section class="card timeline-card">
+      <h2>次の実行時刻</h2>
+      <ul id="timeline" class="timeline"></ul>
+    </section>
+
+    <section class="card export-card">
+      <h2>書き出し</h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <pre class="export-out"><code id="export-out"></code></pre>
+      <button id="copy" class="copy-btn">コピー</button>
+    </section>
+  </div>
+
+  <section class="card features">
+    <h2>このツールでできること</h2>
+    <ul class="feature-list">
+      <li>分・時・日・月・曜日の標準5フィールドCron式を解説します。リスト、範囲、ステップ、名前、<code>@daily</code> のような省略形にも対応します。</li>
+      <li>UTCまたは選択した時差で、次の8回の実行時刻を「あとN分／時間／日」の表示付きで示します。</li>
+      <li>同じスケジュールを crontab、GitHub Actions の <code>schedule</code>、systemd タイマー、Kubernetes CronJob、Hermes JSON として書き出せます。</li>
+      <li>式はURLのハッシュに残るので、共有やブックマークができます。</li>
+      <li>初回表示のあとオフラインでも使えます。アカウントは不要で、サーバー側の処理もありません。</li>
+    </ul>
+  </section>
+
+  <section class="card howto">
+    <h2>Cron式の読み方</h2>
+    <p>一般的なLinuxのCron式は、<strong>分</strong>、<strong>時</strong>、<strong>日</strong>、<strong>月</strong>、<strong>曜日</strong>の5フィールドです。<code>*/15 9-17 * * 1-5</code> は、分が 0・15・30・45、時刻が9時から17時、月のどの日でも、どの月でも、月曜から金曜、という意味です。その日の最後の実行は17:45です。</p>
+    <p>この解説は、多くのLinuxで使われる Vixie cron / cronie の規則に従います。月と曜日の名前は大文字小文字を問いません。7 は日曜です。日と曜日の両方に（<code>*</code> 以外の）値がある場合は、どちらかに一致すれば実行されます。秒を含む Quartz 形式の6〜7フィールドには対応していません。</p>
+    <p>自動化のスケジュールも、同じ5フィールドで書かれることがよくあります。Make.com のスケジューラ、Apps Script の時間主導トリガー、サーバーの crontab などです。ワークフローに貼る前に、このページで式を確認できます。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab</a> の無料ツールです。Make、Google、Microsoft、GitHub、その他のスケジューラベンダーとは提携していません。</p>
+  <p>ほかのツール: <a href="https://kkkkkkooo999-cyber.github.io/">ツール一覧</a> · <a href="https://kkkkkkooo999-cyber.github.io/excel-formula-explainer/">数式の解説</a> · <a href="https://kkkkkkooo999-cyber.github.io/csv-json-converter/">CSV ↔ JSON</a> · <a href="https://kkkkkkooo999-cyber.github.io/json-blueprint-viewer/">JSON / ブループリント</a> · <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/">請求書ジェネレーター</a></p>
+  <p class="attr">Minh-Duc Nguyen 氏の <a href="https://github.com/nguyenminhduc9988/cronscope" rel="noopener">cronscope</a>（MITライセンス）を基にしています。元の LICENSE はこのリポジトリに含まれます。</p>
+</footer>
+
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

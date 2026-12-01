@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cron-Ausdruck erklärt — nächste Läufe und Export | Uo</title>
+<meta name="description" content="Erklären Sie einen fünffeldrigen Cron-Ausdruck auf Deutsch, sehen Sie die nächsten Laufzeiten in Ihrer Zeitzone und exportieren Sie nach crontab, GitHub Actions, systemd oder Kubernetes. Läuft im Browser." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/de/" />
+<link rel="alternate" hreflang="en" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/" />
+<link rel="alternate" hreflang="ja" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/ja/" />
+<link rel="alternate" hreflang="de" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/de/" />
+<link rel="alternate" hreflang="x-default" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/" />
+<meta property="og:title" content="Cron-Ausdruck erklärt — nächste Läufe und Export | Uo Automation Lab" />
+<meta property="og:description" content="Fügen Sie einen Cron-Ausdruck ein: verständliche Erklärung, die nächsten acht Laufzeiten und Export nach crontab, GitHub Actions, systemd oder Kubernetes. Alles im Browser." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/de/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Cron-Ausdruck erklärt | Uo Automation Lab" />
+<meta name="twitter:description" content="Kostenloser Cron-Erklärer nur im Browser: Erklärung, nächste Laufzeiten und Exporte nach crontab, GitHub Actions, systemd und Kubernetes." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cron Expression Explainer","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Uo Automation Lab","url":"https://payhip.com/UoAutomationLab"},"description":"Free client-side cron expression explainer with next-run times and exports to crontab, GitHub Actions, systemd timers, and Kubernetes CronJobs."}
+</script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⏱</span>
+    <div class="brand-text">
+      <span class="brand-name">Cron-Erklärer</span>
+      <span class="brand-lab">Uo Automation Lab</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://kkkkkkooo999-cyber.github.io/" class="ghlink">Tools</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/json-blueprint-viewer/" class="ghlink">JSON</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/" class="ghlink" aria-current="page">Cron</a>
+    <a href="https://payhip.com/UoAutomationLab" class="ghlink" rel="noopener">Shop</a>
+    <a href="https://github.com/kkkkkkooo999-cyber/cron-expression-explainer" class="ghlink" rel="noopener">GitHub ↗</a>
+  </nav>
+  <nav class="langs" aria-label="Sprache">
+    <a class="lang-link" href="../" hreflang="en" lang="en">EN</a>
+    <a class="lang-link" href="../ja/" hreflang="ja" lang="ja">日本語</a>
+    <a class="lang-link" href="../de/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Cron-Ausdruck <span class="accent">erklärt</span></h1>
+    <p class="sub">Fügen Sie einen fünffeldrigen Cron-Ausdruck ein, um die Bedeutung auf Deutsch zu sehen, die nächsten Laufzeiten zu prüfen und ihn nach crontab, GitHub Actions, systemd oder Kubernetes zu exportieren. Alles bleibt in Ihrem Browser.</p>
+  </section>
+
+  <section class="builder card">
+    <label class="expr-label" for="expr">Cron-Ausdruck</label>
+    <div class="expr-row">
+      <input id="expr" class="expr-input" spellcheck="false" autocomplete="off"
+             value="*/5 * * * *" aria-label="Cron-Ausdruck" />
+      <select id="tz" class="tz-select" aria-label="Zeitzonenversatz">
+        <option value="0">UTC</option>
+        <option value="480">UTC+8</option>
+        <option value="600">UTC+10</option>
+        <option value="660">UTC+11</option>
+        <option value="540">UTC+9</option>
+        <option value="420">UTC+7</option>
+        <option value="60">UTC+1</option>
+        <option value="120">UTC+2</option>
+        <option value="330">UTC+5:30</option>
+        <option value="-300">UTC-5</option>
+        <option value="-240">UTC-4</option>
+        <option value="-480">UTC-8</option>
+      </select>
+    </div>
+    <p id="explanation" class="explanation">—</p>
+    <p id="error" class="error" hidden></p>
+    <div class="presets" id="presets" aria-label="presets"></div>
+    <p class="privacy">Der Ausdruck wird auf dieser Seite ausgewertet. Es wird nichts hochgeladen.</p>
+  </section>
+
+  <aside class="cta card" aria-label="Get the AI skill pack">
+    <h2 class="cta-head">Das KI-Skill-Paket</h2>
+    <p class="cta-body">Beginnen Sie mit der kostenlosen Make.com-Skill-Probe. Wenn sie hilft, umfasst das volle Paket den kompletten Satz an Automatisierungs-Skills für Ihren KI-Agenten.</p>
+    <p class="cta-actions">
+      <a class="btn btn-primary" href="https://payhip.com/b/BKid0" rel="noopener">Kostenlose Make.com-Probe</a>
+      <a class="btn" href="https://payhip.com/b/evDhV" rel="noopener">Volles Make.com-Paket</a>
+    </p>
+    <p class="cta-more">Ebenfalls kostenlos zum Ausprobieren: <a href="https://payhip.com/b/6bMu7" rel="noopener">Apps Script</a>, <a href="https://payhip.com/b/pcsxw" rel="noopener">Excel VBA + formulas</a>, <a href="https://payhip.com/b/XWC5R" rel="noopener">PowerShell + M365</a>. Oder zum <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo-Automation-Lab-Shop</a>.</p>
+  </aside>
+
+  <div class="grid">
+    <section class="card timeline-card">
+      <h2>Nächste Läufe</h2>
+      <ul id="timeline" class="timeline"></ul>
+    </section>
+
+    <section class="card export-card">
+      <h2>Export</h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <pre class="export-out"><code id="export-out"></code></pre>
+      <button id="copy" class="copy-btn">Kopieren</button>
+    </section>
+  </div>
+
+  <section class="card features">
+    <h2>Was dieses Tool macht</h2>
+    <ul class="feature-list">
+      <li>Erklärt den üblichen fünffeldrigen Cron (Minute, Stunde, Tag des Monats, Monat, Wochentag), inklusive Listen, Bereichen, Schritten, Namen und Kürzeln wie <code>@daily</code>.</li>
+      <li>Zeigt die nächsten acht Laufzeiten in UTC oder einem gewählten Versatz, mit einer relativen Angabe „in N Min./Std./T.“.</li>
+      <li>Exportiert denselben Zeitplan als crontab-Zeile, GitHub-Actions-<code>schedule</code>-Block, systemd-Timer, Kubernetes-CronJob oder Hermes-JSON.</li>
+      <li>Speichert den Ausdruck im URL-Hash, damit Sie den Zeitplan teilen oder als Lesezeichen speichern können.</li>
+      <li>Funktioniert nach dem ersten Laden auch offline. Kein Konto, keine Verarbeitung auf einem Server.</li>
+    </ul>
+  </section>
+
+  <section class="card howto">
+    <h2>So liest man einen Cron-Ausdruck</h2>
+    <p>Ein typischer Linux-Cron-Ausdruck hat fünf Felder: <strong>Minute</strong>, <strong>Stunde</strong>, <strong>Tag des Monats</strong>, <strong>Monat</strong> und <strong>Wochentag</strong>. <code>*/15 9-17 * * 1-5</code> bedeutet: zu den Minuten 0, 15, 30 und 45, in den Stunden 9 bis 17, an jedem Tag des Monats, in jedem Monat, Montag bis Freitag. Der letzte Lauf des Tages ist 17:45.</p>
+    <p>Dieser Erklärer folgt den üblichen Vixie-cron-/cronie-Regeln der meisten Linux-Systeme. Monats- und Wochentagsnamen werden unabhängig von der Großschreibung akzeptiert, und 7 gilt als Sonntag. Wenn sowohl der Tag des Monats als auch der Wochentag gesetzt sind (nicht <code>*</code>), läuft der Auftrag, wenn <em>eines</em> der beiden Felder zutrifft. Quartz-Ausdrücke mit sechs oder sieben Feldern (mit Sekunden) werden nicht unterstützt.</p>
+    <p>Viele Automatisierungen werden genauso geplant: ein Make.com-Scheduler, ein zeitgesteuerter Apps-Script-Trigger oder eine Server-crontab nutzen oft dieselben fünf Felder. Prüfen Sie den Ausdruck hier, bevor Sie ihn in einen Workflow einfügen.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Ein kostenloses Tool von <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab</a>. Nicht verbunden mit Make, Google, Microsoft, GitHub oder einem Scheduler-Anbieter.</p>
+  <p>Weitere Tools: <a href="https://kkkkkkooo999-cyber.github.io/">Tool-Übersicht</a> · <a href="https://kkkkkkooo999-cyber.github.io/excel-formula-explainer/">Formel-Erklärer</a> · <a href="https://kkkkkkooo999-cyber.github.io/csv-json-converter/">CSV ↔ JSON</a> · <a href="https://kkkkkkooo999-cyber.github.io/json-blueprint-viewer/">JSON- / Blueprint-Viewer</a> · <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/">Rechnungsgenerator</a></p>
+  <p class="attr">Basiert auf <a href="https://github.com/nguyenminhduc9988/cronscope" rel="noopener">cronscope</a> von Minh-Duc Nguyen, veröffentlicht unter der MIT-Lizenz. Die ursprüngliche LICENSE liegt in diesem Repository.</p>
+</footer>
+
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>
