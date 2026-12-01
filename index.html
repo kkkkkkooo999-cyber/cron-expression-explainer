@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cron Expression Explainer — Next Runs &amp; Export | Uo</title>
+<meta name="description" content="Explain any 5-field cron in plain English, preview the next 8 run times in your timezone, and export to crontab, GitHub Actions, systemd, or Kubernetes. Runs in your browser." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/" />
+<meta property="og:title" content="Cron Expression Explainer — Next Runs &amp; Export | Uo Automation Lab" />
+<meta property="og:description" content="Paste a cron expression for a plain-English explanation, the next 8 run times in your timezone, and one-click export to crontab, GitHub Actions, systemd, or Kubernetes. 100% client-side." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Cron Expression Explainer | Uo Automation Lab" />
+<meta name="twitter:description" content="Free browser-only cron explainer: plain English, next run times, and exports to crontab, GitHub Actions, systemd, and Kubernetes." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cron Expression Explainer","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Uo Automation Lab","url":"https://payhip.com/UoAutomationLab"},"description":"Free client-side cron expression explainer with next-run times and exports to crontab, GitHub Actions, systemd timers, and Kubernetes CronJobs."}
+</script>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⏱</span>
+    <div class="brand-text">
+      <span class="brand-name">Cron Explainer</span>
+      <span class="brand-lab">Uo Automation Lab</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://payhip.com/UoAutomationLab" class="ghlink" rel="noopener">Shop</a>
+    <a href="https://github.com/kkkkkkooo999-cyber/cron-expression-explainer" class="ghlink" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Cron Expression <span class="accent">Explainer</span></h1>
+    <p class="sub">Paste a 5-field cron expression to see what it means in plain English, when it will run next, and how to export it to crontab, GitHub Actions, systemd, or Kubernetes. Everything stays in your browser.</p>
+  </section>
+
+  <section class="builder card">
+    <label class="expr-label" for="expr">Cron expression</label>
+    <div class="expr-row">
+      <input id="expr" class="expr-input" spellcheck="false" autocomplete="off"
+             value="*/5 * * * *" aria-label="cron expression" />
+      <select id="tz" class="tz-select" aria-label="timezone offset">
+        <option value="0">UTC</option>
+        <option value="480">UTC+8</option>
+        <option value="600">UTC+10</option>
+        <option value="660">UTC+11</option>
+        <option value="540">UTC+9</option>
+        <option value="420">UTC+7</option>
+        <option value="60">UTC+1</option>
+        <option value="120">UTC+2</option>
+        <option value="330">UTC+5:30</option>
+        <option value="-300">UTC-5</option>
+        <option value="-240">UTC-4</option>
+        <option value="-480">UTC-8</option>
+      </select>
+    </div>
+    <p id="explanation" class="explanation">—</p>
+    <p id="error" class="error" hidden></p>
+    <div class="presets" id="presets" aria-label="presets"></div>
+    <p class="privacy">Private by design: the expression is parsed on this page. Nothing is uploaded.</p>
+  </section>
+
+  <aside class="cta card" aria-label="Get the AI skill pack">
+    <h2 class="cta-head">Get the AI skill pack</h2>
+    <p class="cta-body">Start with the free Make.com skill sample. If it helps, the full pack has the complete set of automation skills for your own AI agent.</p>
+    <p class="cta-actions">
+      <a class="btn btn-primary" href="https://payhip.com/b/BKid0" rel="noopener">Free Make.com sample</a>
+      <a class="btn" href="https://payhip.com/b/evDhV" rel="noopener">Full Make.com pack</a>
+    </p>
+    <p class="cta-more">Also free to try: <a href="https://payhip.com/b/6bMu7" rel="noopener">Apps Script</a>, <a href="https://payhip.com/b/pcsxw" rel="noopener">Excel VBA + formulas</a>, <a href="https://payhip.com/b/XWC5R" rel="noopener">PowerShell + M365</a>. Or visit the <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab shop</a>.</p>
+  </aside>
+
+  <div class="grid">
+    <section class="card timeline-card">
+      <h2>Next runs</h2>
+      <ul id="timeline" class="timeline"></ul>
+    </section>
+
+    <section class="card export-card">
+      <h2>Export</h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <pre class="export-out"><code id="export-out"></code></pre>
+      <button id="copy" class="copy-btn">Copy</button>
+    </section>
+  </div>
+
+  <section class="card features">
+    <h2>What this tool does</h2>
+    <ul class="feature-list">
+      <li>Explains standard 5-field cron (minute, hour, day of month, month, day of week), including lists, ranges, steps, names, and <code>@daily</code>-style shortcuts.</li>
+      <li>Shows the next 8 run times in UTC or a chosen offset, with a relative “in N min/h/d” label.</li>
+      <li>Exports the same schedule as a crontab line, a GitHub Actions <code>schedule</code> block, a systemd timer, a Kubernetes CronJob, or Hermes JSON.</li>
+      <li>Keeps the expression in the URL hash so you can share or bookmark a schedule.</li>
+      <li>Works offline after the first load. There is no account and no server-side processing.</li>
+    </ul>
+  </section>
+
+  <section class="card howto">
+    <h2>How to read a cron expression</h2>
+    <p>A typical Linux cron expression has five fields: <strong>minute</strong>, <strong>hour</strong>, <strong>day of month</strong>, <strong>month</strong>, and <strong>day of week</strong>. <code>*/15 9-17 * * 1-5</code> means: at minutes 0, 15, 30 and 45, during hours 9 to 17, on any day of the month, in any month, Monday to Friday. The last run of that day is 17:45.</p>
+    <p>This explainer follows the usual Vixie cron / cronie rules used on most Linux systems. Month and weekday names are accepted in any case, and 7 counts as Sunday. When both the day-of-month and day-of-week fields are set (not <code>*</code>), the job runs when <em>either</em> field matches. Quartz-style 6- or 7-field expressions (with seconds) are not supported.</p>
+    <p>Cron is also how many automations are scheduled: a Make.com scheduler, an Apps Script time-driven trigger, or a server crontab often come down to the same five fields. Use this page to check the expression before you paste it into a workflow.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>A free tool from <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab</a>. Not affiliated with Make, Google, Microsoft, GitHub, or any scheduler vendor.</p>
+  <p class="attr">Based on <a href="https://github.com/nguyenminhduc9988/cronscope" rel="noopener">cronscope</a> by Minh-Duc Nguyen, released under the MIT License. The original LICENSE is included in this repository.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
