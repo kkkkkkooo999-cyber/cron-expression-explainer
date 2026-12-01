@@ -23,8 +23,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 .site-header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 18px 24px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 18px 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
   position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(11,18,24,.78); z-index: 5;
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
@@ -119,3 +119,6 @@ code { font-family: var(--mono); font-size: .9em; }
 .site-footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 32px 20px 48px; border-top: 1px solid var(--border); }
 .site-footer p { margin: 0 0 8px; }
 .site-footer .attr { font-size: .8rem; }
+
+nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.ghlink[aria-current="page"] { color: var(--text); }
